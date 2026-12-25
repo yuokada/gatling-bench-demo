@@ -92,6 +92,11 @@ public class NeoTpchQueryFeeder implements FeederBuilder<String> {
     }
 
     @Override
+    public FeederBuilder<String> perUser() {
+        throw new UnsupportedOperationException("Not implemented");
+    }
+
+    @Override
     public scala.Function0<scala.collection.Iterator<scala.collection.immutable.Map<String, Object>>> asScala() {
         throw new UnsupportedOperationException("Not implemented");
     }
