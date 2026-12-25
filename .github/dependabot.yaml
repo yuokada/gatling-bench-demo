@@ -4,7 +4,7 @@ updates:
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
       docker-actions-dependencies:
         patterns:
@@ -21,4 +21,8 @@ updates:
   - package-ecosystem: "docker"
     directory: "/docker"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+  - package-ecosystem: "docker"
+    directory: "/ecs"
+    schedule:
+      interval: "monthly"
