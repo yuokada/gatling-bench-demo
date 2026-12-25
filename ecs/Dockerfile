@@ -1,4 +1,4 @@
-FROM eclipse-temurin:17-jdk-jammy AS builder
+FROM eclipse-temurin:25-jdk-jammy AS builder
 
 WORKDIR /app
 COPY pom.xml mvnw ./
@@ -8,7 +8,7 @@ RUN ./mvnw -B -ntp dependency:go-offline
 COPY src/ src/
 RUN ./mvnw -B -ntp clean package
 
-FROM eclipse-temurin:17-jdk-jammy AS awscli
+FROM eclipse-temurin:25-jdk-jammy AS awscli
 
 ARG AWS_CLI_VERSION=2.44.8
 WORKDIR /tmp/aws-cli-install
@@ -25,7 +25,7 @@ RUN set -eu; \
     ./aws/install; \
     rm -rf /var/lib/apt/lists/* awscliv2.zip aws
 
-FROM eclipse-temurin:17-jdk-jammy
+FROM eclipse-temurin:25-jdk-jammy
 
 WORKDIR /app
 COPY --from=builder /app/ /app/
