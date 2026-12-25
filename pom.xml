@@ -159,7 +159,7 @@
                         <configuration>
                             <scala>
                                 <scalafmt>
-                                    <version>3.7.3</version>
+                                    <version>3.11.5</version>
                                     <file>${project.basedir}/.scalafmt.conf</file>
                                     <!-- Scalafmt itself is published for Scala 2.13. -->
                                     <scalaMajorVersion>2.13</scalaMajorVersion>

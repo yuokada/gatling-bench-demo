@@ -13,7 +13,7 @@ object SimulationConstants {
 
 object SimulationConfigLoader {
   private val SIMULATION_CONFIG_FILE = "simulation.conf"
-  private val fallbackConfig = ConfigFactory.parseString(
+  private val fallbackConfig         = ConfigFactory.parseString(
     s"""
       |schema: ${DEFAULT_SCHEMA}
       |active-user: 1
@@ -22,13 +22,13 @@ object SimulationConfigLoader {
   )
 
   def loadApiConfig(): TdApiConfig = {
-    val config = ConfigFactory.load(SIMULATION_CONFIG_FILE).withFallback(fallbackConfig).resolve()
+    val config   = ConfigFactory.load(SIMULATION_CONFIG_FILE).withFallback(fallbackConfig).resolve()
     val endpoint = if (config.hasPath("api-endpoint")) {
       config.getString("api-endpoint")
     } else {
       throw new IllegalArgumentException("API endpoint not found in configuration")
     }
-    val s = "TD_API_KEY"
+    val s     = "TD_API_KEY"
     val token = if (sys.env.contains(s)) {
       sys.env(s)
 //    else if (config.hasPath("api-token")) {

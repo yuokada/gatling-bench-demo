@@ -9,7 +9,7 @@ import scala.concurrent.duration.DurationInt
 class TdBasicSimulation extends Simulation {
   private val apiConfig        = SimulationConfigLoader.loadApiConfig()
   private val simulationConfig = SimulationConfigLoader.loadSimulationConfig()
-  private val tdClient = TDClient
+  private val tdClient         = TDClient
     .newBuilder()
     .setEndpoint(apiConfig.endpoint)
     .setApiKey(apiConfig.token)
