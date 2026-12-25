@@ -12,7 +12,7 @@ an image that includes a Linux ARM64 manifest.
 - A subnet and a security group that allow outbound HTTPS to the image
   registry and the simulation target. The example uses a public subnet with an
   internet gateway and enables a public IP. For a private subnet with NAT,
-  set `assignPublicIp=DISABLED`. The task needs no inbound rules.
+  leave `ECS_ASSIGN_PUBLIC_IP` unset. The task needs no inbound rules.
 - A CloudWatch Logs log group in the task's Region and an ECS task execution
   role with permission to create log streams and write log events there.
   The identity registering and launching the task must be allowed to pass
@@ -24,52 +24,37 @@ Run these commands from the repository root. Replace the example values with
 your AWS settings. Create the log group once if it does not already exist.
 
 ```bash
-export AWS_DEFAULT_REGION=ap-northeast-1
-cluster=your-ecs-cluster
-subnet=subnet-0123456789abcdef0
-security_group=sg-0123456789abcdef0
-execution_role_arn=arn:aws:iam::123456789012:role/ecsTaskExecutionRole
-log_group=/ecs/gatling-bench-demo
-image=ghcr.io/yuokada/gatling-bench-demo:master
+export AWS_REGION=ap-northeast-1
+export ECS_CLUSTER=your-ecs-cluster
+export ECS_SUBNET=subnet-0123456789abcdef0
+export ECS_SECURITY_GROUP=sg-0123456789abcdef0
+export ECS_EXECUTION_ROLE_ARN=arn:aws:iam::123456789012:role/ecsTaskExecutionRole
+export ECS_ASSIGN_PUBLIC_IP=ENABLED
 
-aws logs create-log-group --log-group-name "$log_group"
-
-task_definition=$(jq \
-  --arg role "$execution_role_arn" \
-  --arg region "$AWS_DEFAULT_REGION" \
-  --arg log_group "$log_group" \
-  --arg image "$image" \
-  '.executionRoleArn = $role
-   | .containerDefinitions[0].image = $image
-   | .containerDefinitions[0].logConfiguration.options["awslogs-region"] = $region
-   | .containerDefinitions[0].logConfiguration.options["awslogs-group"] = $log_group' \
-  ecs/task-definition.json)
-
-task_definition_arn=$(aws ecs register-task-definition \
-  --cli-input-json "$task_definition" \
-  --query 'taskDefinition.taskDefinitionArn' --output text)
-
-run_result=$(aws ecs run-task \
-  --cluster "$cluster" --launch-type FARGATE \
-  --task-definition "$task_definition_arn" \
-  --network-configuration "awsvpcConfiguration={subnets=[$subnet],securityGroups=[$security_group],assignPublicIp=ENABLED}")
-task_arn=$(jq -er 'if (.failures | length) > 0 then error(.failures | tostring) else .tasks[0].taskArn end' <<< "$run_result")
+aws --region "$AWS_REGION" logs create-log-group --log-group-name /ecs/gatling-bench-demo
+mise run ecs:run
 ```
 
-After the task starts, wait for it to stop and check the container exit code.
-A successful run has an exit code of `0`. If the container never started,
-check `stoppedReason` and the container's `reason`.
+You can also run `./ecs/run-task.sh` directly. Each invocation registers a
+task definition revision, starts a standalone task, and waits for it to stop.
+The wrapper prints the task ARN and stop details and returns the Gatling
+container's exit code. If the container never starts, the wrapper returns
+`1`. Interrupting the wrapper stops local monitoring. The ECS task continues
+running.
+
+To read the CloudWatch logs, replace `TASK_ID` with the final component of
+the task ARN printed by the wrapper.
 
 ```bash
-aws ecs wait tasks-stopped --cluster "$cluster" --tasks "$task_arn"
-aws ecs describe-tasks --cluster "$cluster" --tasks "$task_arn" \
-  --query 'tasks[0].{stoppedReason:stoppedReason,containers:containers[].{name:name,exitCode:exitCode,reason:reason}}'
-aws logs tail "$log_group" --log-stream-names "ecs/gatling/${task_arn##*/}"
+aws --region "$AWS_REGION" logs tail /ecs/gatling-bench-demo --log-stream-names ecs/gatling/TASK_ID
 ```
 
 ## Optional task settings
 
-Apply these fields to the rendered task definition before registering it.
+Set `ECS_IMAGE` or `ECS_LOG_GROUP` to override the template defaults.
+For other changes, copy the template, edit the fields below, and set
+`ECS_TASK_DEFINITION` to the path of your copy. Keep the Gatling container
+named `gatling` so the wrapper can report its exit code.
 
 | Use case | Task definition settings |
 | --- | --- |
