@@ -36,6 +36,10 @@ docker run --rm -it \
   gatling-runner -Dgatling.simulationClass=io.github.yuokada.simulations.BasicSimulation
 ```
 
+## Run simulations on Amazon ECS
+
+See the [ECS Fargate guide](ecs/README.md) for the task definition and launch commands.
+
 ## Tips
 
 ## Tune simulation configuration

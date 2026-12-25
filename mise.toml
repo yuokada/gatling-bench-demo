@@ -1,2 +1,6 @@
 [tools]
 java = "temurin-17"
+
+[tasks."ecs:run"]
+description = "Run a Gatling simulation on ECS Fargate and wait for its exit status"
+run = "./ecs/run-task.sh"
