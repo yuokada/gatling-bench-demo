@@ -8,20 +8,20 @@
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <scala.version>2.13.18</scala.version>
+        <scala.version>3.9.0</scala.version>
         <gatling.version>3.15.1</gatling.version>
         <maven.compiler.source>17</maven.compiler.source>
         <maven.compiler.target>17</maven.compiler.target>
         <!--  Original properties  -->
         <jackson.version>2.17.2</jackson.version>
-        <scala.major-version>2.13</scala.major-version>
+        <scala.major-version>3</scala.major-version>
         <scalatest.version>3.2.19</scalatest.version>
     </properties>
 
     <dependencies>
         <dependency>
             <groupId>org.scala-lang</groupId>
-            <artifactId>scala-library</artifactId>
+            <artifactId>scala3-library_${scala.major-version}</artifactId>
             <version>${scala.version}</version>
         </dependency>
         <!-- START - td-client-java and its dependency libraries -->
@@ -161,7 +161,8 @@
                                 <scalafmt>
                                     <version>3.7.3</version>
                                     <file>${project.basedir}/.scalafmt.conf</file>
-                                    <scalaMajorVersion>${scala.major-version}</scalaMajorVersion>
+                                    <!-- Scalafmt itself is published for Scala 2.13. -->
+                                    <scalaMajorVersion>2.13</scalaMajorVersion>
                                 </scalafmt>
                             </scala>
                         </configuration>
