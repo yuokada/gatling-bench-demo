@@ -1,4 +1,4 @@
-FROM maven:3.9.12-eclipse-temurin-25 AS builder
+FROM maven:3.10.2-eclipse-temurin-27 AS builder
 
 WORKDIR /app
 COPY pom.xml .
@@ -7,7 +7,7 @@ COPY . .
 RUN mvn clean package
 
 # --------------------------------
-FROM eclipse-temurin:17-jdk-jammy
+FROM eclipse-temurin:25-jdk-jammy
 
 WORKDIR /app
 COPY --from=builder /app /app
