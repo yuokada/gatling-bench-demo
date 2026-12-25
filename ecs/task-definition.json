@@ -1,0 +1,25 @@
+{
+  "family": "gatling-bench-demo",
+  "requiresCompatibilities": ["FARGATE"],
+  "networkMode": "awsvpc",
+  "runtimePlatform": {
+    "operatingSystemFamily": "LINUX",
+    "cpuArchitecture": "X86_64"
+  },
+  "cpu": "1024",
+  "memory": "2048",
+  "containerDefinitions": [
+    {
+      "name": "gatling",
+      "image": "ghcr.io/yuokada/gatling-bench-demo:master",
+      "essential": true,
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/gatling-bench-demo",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
