@@ -24,6 +24,7 @@ or
 
 ```shell
 docker run --rm -it \
+  -e TD_API_KEY \
   -v "$PWD/results:/app/target/gatling" \
   gatling-runner
 ```
@@ -32,7 +33,7 @@ or
 ```shell
 docker run --rm -it \
   -v "$PWD/results:/app/target/gatling" \
-  gatling-runner mvn gatling:test -Dgatling.simulationClass=simulations.BasicSimulation
+  gatling-runner -Dgatling.simulationClass=io.github.yuokada.simulations.BasicSimulation
 ```
 
 ## Tips
