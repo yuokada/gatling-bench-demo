@@ -29,7 +29,7 @@ object TpchQueryFeeder extends Feeder[String] {
     val (schema, table) = choiceSchemaAndTable()
 
     val operation = Random.nextInt(10)
-    val query = operation match {
+    val query     = operation match {
       case 0 | 1     => generateShowTables(table, schema)
       case 2 | 3 | 4 => generateCountQuery(table, schema)
       case _         => generateSimpleSelectQuery(table, schema)
